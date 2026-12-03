@@ -1,0 +1,12 @@
+.D1{
+    border : 20px solid red;
+    width: 40%;
+    height : 10%;
+    font-size : 3rem;
+}
+.D2{
+    border : 20px solid blue;
+    width: 400px;
+    height : 100px;
+    font-size : 30px;
+}

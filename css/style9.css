@@ -1,0 +1,21 @@
+
+.H1 {
+    color: rgb(25, 255, 255);
+}
+
+.P {
+    color: #178b1755;
+}
+
+.M1 {
+    color: hsl(120, 42%, 44%);
+}
+
+.P2 {
+    color: hwb(204 25% 57%);
+}
+
+body {
+    color-scheme: light;
+    color: #123456;
+}

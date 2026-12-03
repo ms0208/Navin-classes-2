@@ -1,0 +1,10 @@
+:root{
+    --naveen: red;
+    --teriheight: 10px;
+}
+.p2{
+    color:var(--naveen);
+    border: 2px solid var(--naveen);
+    height: var(--teriheight);
+    font-size: var(--teriheight);
+}
