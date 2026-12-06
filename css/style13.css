@@ -1,0 +1,45 @@
+:root {
+    --step-0: clamp(5rem, 0.95rem + 0.25vw, 1.125rem);
+    --step-3: clamp(1.75rem, 1.4rem + 1.5vw, 2.75rem);
+    --COLOR: green;
+    --Naveen: pink;
+}
+
+html {
+    line-height: 10ch;
+}
+
+.p1 {
+    letter-spacing: 20px;
+    text-decoration: line-through;
+}
+
+.p2 {
+    word-spacing: 20px;
+    text-align: center;
+    text-decoration: overline;
+    text-indent: 30px;
+    color: var(--Naveen);
+}
+
+.nav {
+    text-align: center;
+}
+
+.ul {
+    list-style: none;
+}
+
+.h1 {
+    font-size: var(--step-3);
+    line-height: 1.1;
+    text-wrap: balance;
+}
+
+.p3 {
+    font-size: var(--step-0);
+    max-width: 65ch;
+    line-height: 1.6;
+    text-wrap: pretty;
+    color: var(--COLOR)
+}
