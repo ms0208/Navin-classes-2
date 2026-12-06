@@ -1,0 +1,12 @@
+.IMAGES{
+    width:300px;
+    height: 300px;
+    border:5px solid black;
+    filter: blur(5px);
+}
+.IMAGES2{
+    width: 200px;
+    height: 200px;
+    border: 5px solid green;
+    filter:brightness(5.4);
+}

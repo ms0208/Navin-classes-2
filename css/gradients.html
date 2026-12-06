@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Gradients</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            padding: 30px;
+        }
+        .gradient-text {
+            background: linear-gradient(
+                to right,
+                red,
+                orange,
+                yellow,
+                green,
+                blue,
+                indigo,
+                violet
+            );
+            background-clip: text;
+            color: transparent;
+            font-size: 50px;
+            font-weight: bold;
+        }
+        .radial-text {
+            background: radial-gradient(circle, red, blue, pink);
+            background-clip: text;
+            color: transparent;
+
+            font-size: 50px;
+            font-weight: bold;
+        }
+        .conical-text {
+            background: conic-gradient(red, blue, pink);
+            background-clip: text;
+            color: transparent;
+
+            font-size: 50px;
+            font-weight: bold;
+        }
+        .conical-img {
+            background: conic-gradient(black, blue);
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            margin-top: 20px;
+        }
+        .box {
+            width: 300px;
+            height: 300px;
+            background: linear-gradient(to right, red, green, blue);
+            margin: 20px auto;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Gradients</h1>
+
+    <h1 class="gradient-text">Gradient Text</h1>
+    <h1 class="radial-text">Radial Gradient Text</h1>
+    <h1 class="conical-text">Conical Gradient Text</h1>
+    <img class="conical-img" src="https://www.bing.com/th/id/OIP.MInViflWTn0CIsOU3esbLwHaE5?w=193&h=135&c=8&rs=1&qlt=90&o=6&pid=ImgAns&rm=2" alt="CSS Gradient Examples" style="width: 80%; margin-top: 20px;">
+    <div class="box"> </div>
+
+</body>
+</html>
