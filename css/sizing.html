@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS Width and Height Properties</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 25px;
+            background: #f1f5f9;
+        }
+
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+        }
+
+        .box {
+            background: #2563eb;
+            color: white;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        /* 1. Width and Height */
+        .box1 {
+            width: 300px;
+            height: 100px;
+        }
+
+        /* 2. Min Width and Max Width */
+        .box2 {
+            min-width: 200px;
+            max-width: 500px;
+            width: 100%;
+        }
+
+        /* 3. Min Height */
+        .box3 {
+            min-height: 120px;
+            height: auto;
+        }
+
+        /* 4. Min Content */
+        .box4 {
+            width: min-content;
+        }
+
+        /* 5. Max Content */
+        .box5 {
+            width: max-content;
+            max-width: 100%;
+        }
+
+        /* 6. Fit Content */
+        .box6 {
+            width: fit-content;
+            max-width: 100%;
+        }
+
+        /* 7. Stretch */
+        .box7 {
+            width: stretch;
+        }
+
+        /* 8. Aspect Ratio */
+        .box8 {
+            width: 300px;
+            aspect-ratio: 16 / 9;
+            height: auto;
+        }
+
+        /* 9. Resize */
+        .box9 {
+            width: 300px;
+            min-height: 80px;
+            resize: both;
+            overflow: auto;
+        }
+
+        /* 10. Inline Size and Block Size */
+        .box10 {
+            inline-size: 300px;
+            block-size: 100px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <h1>CSS Width, Height and Sizing Properties</h1>
+
+    <h3>1. Width and Height</h3>
+    <div class="box box1">
+        Width: 300px | Height: 100px
+    </div>
+
+    <h3>2. Min Width and Max Width</h3>
+    <div class="box box2">
+        Min Width: 200px | Max Width: 500px
+    </div>
+
+    <h3>3. Min Height</h3>
+    <div class="box box3">
+        Minimum Height: 120px
+    </div>
+
+    <h3>4. Min Content</h3>
+    <div class="box box4">
+        Min Content Example Lorem ipsum dolor, sit amet consectetur adipisicing elit. Culpa, consequatur.
+    </div>
+
+    <h3>5. Max Content</h3>
+    <div class="box box5">
+        Max Content Example Lorem ipsum dolor sit amet consectetur adipisicing elit. Cupiditate ad delectus dolor amet, saepe architecto? Praesentium cumque sit eos error!
+    </div>
+
+    <h3>6. Fit Content</h3>
+    <div class="box box6">
+        Fit Content Example
+    </div>
+
+    <h3>7. Stretch</h3>
+    <div class="box box7">
+        Stretch: Fill Available Width
+    </div>
+
+    <h3>8. Aspect Ratio</h3>
+    <div class="box box8">
+        Aspect Ratio: 16 / 9
+    </div>
+
+    <h3>9. Resize</h3>
+    <div class="box box9">
+        Drag the bottom-right corner to resize me!
+    </div>
+
+    <h3>10. Inline Size and Block Size</h3>
+    <div class="box box10">
+        Inline Size: 300px | Block Size: 100px
+    </div>
+
+</body>
+</html>
