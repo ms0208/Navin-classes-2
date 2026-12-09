@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Z-Index Example</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        /* 1. Sticky Navbar stays on top when scrolling */
+        .p1 {
+            position: sticky;
+            top: 0;
+            z-index: 100; /* High value keeps it above everything */
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgb(188, 235, 219);
+            width: 100%;
+            height: 60px;
+        }
+        .c1 {
+            width: 50%;
+            display: flex;
+            list-style: none;
+            color: blue;
+            justify-content: space-between;
+        }
+        .grid {
+            position: relative;
+            z-index: 200;
+            display: grid;
+            grid-template-columns: repeat(3, 300px);
+            gap: 20px;
+            margin-top: -20px;
+            justify-content: center;
+            height: 150vh; /* Added height just so you can test scrolling */
+        }
+        .card {
+            position: relative; /* Needed for absolute children inside */
+            width: 300px;
+            height: 300px;
+            border: 5px solid green;
+            background-color: white;
+            z-index: 1;
+        }
+        /* 2. Overlapping badge inside a card */
+        .badge {
+            position: relative;
+            top: -15px;
+            right: -15px;
+            z-index: 10; /* Higher than .card (1), so it sits on top */
+            background-color: red;
+            color: white;
+            padding: 5px 10px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <nav class="p1">
+        <ul class="c1">
+            <li>Home</li>
+            <li>About</li>
+            <li>Section</li>
+            <li>Contact</li>
+            <li>Logo</li>
+        </ul>
+    </nav>
+
+    <div class="grid">
+        <div class="card">
+            <span class="badge">NEW</span>
+        </div>
+        <div class="card"></div>
+        <div class="card"></div>
+    </div>
+</body>
+</html>
