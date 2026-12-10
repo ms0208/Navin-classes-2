@@ -1,0 +1,337 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced CSS Grid Layouts</title>
+
+    <style>
+        /* Reset CSS */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #222;
+            background: #f4f6f9;
+        }
+
+        h1, h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        section {
+            padding: 40px 20px;
+            margin-bottom: 30px;
+        }
+
+        /* ==================================
+           1. RESPONSIVE GALLERY
+        ================================== */
+
+        .gallery-section {
+            background: #e8f0fe;
+        }
+
+        .gallery {
+            display: grid;
+            gap: 1rem;
+
+            /* Automatically adjusts columns */
+            grid-template-columns:
+                /* repeat(auto-fit, minmax(min(16rem, 100%), 1fr)); */
+                repeat(4 , minmax(200px , 400px));
+        }
+
+        .gallery-item {
+            background: #2563eb;
+            color: white;
+            padding: 50px 20px;
+            text-align: center;
+            border-radius: 10px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+
+        /* ==================================
+           2. CLASSIC PAGE LAYOUT
+           Using Named Grid Areas
+        ================================== */
+
+        .page-section {
+            background: #fff;
+            padding: 0;
+        }
+
+        .page {
+            display: grid;
+            min-height: 500px;
+
+            grid-template-columns: 400px 5fr;
+            grid-template-rows: auto 1fr auto;
+
+            grid-template-areas:
+                "head head"
+                "side main"
+                "foot foot";
+        }
+
+        .page header {
+            grid-area: head;
+            background: #172554;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .page aside {
+            grid-area: side;
+            background: #dbeafe;
+            padding: 25px;
+        }
+
+        .page main {
+            grid-area: main;
+            background: #f8fafc;
+            padding: 25px;
+        }
+
+        .page footer {
+            grid-area: foot;
+            background: #172554;
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+
+        /* ==================================
+           3. SUBGRID
+           Aligning Card Content
+        ================================== */
+
+        .subgrid-section {
+            background: #e0f2fe;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            grid-auto-rows: auto;
+            gap: 20px;
+        }
+
+        .card {
+            display: grid;
+
+            /* Each card spans three parent rows */
+            grid-row: span 3;
+
+            /* Inherits parent row tracks */
+            grid-template-rows: subgrid;
+
+            background: white;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card h3 {
+            background: #1d4ed8;
+            color: white;
+            padding: 15px;
+        }
+
+        .card p {
+            padding: 15px;
+        }
+
+        .card button {
+            background: #172554;
+            color: white;
+            padding: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+
+        /* ==================================
+           4. FULL-BLEED LAYOUT
+           Wide Content Breakout
+        ================================== */
+
+        .full-bleed-section {
+            background: #fff;
+            padding: 0;
+        }
+
+        .wrap {
+            display: grid;
+
+            grid-template-columns:
+                1fr min(65ch, calc(100% - 2rem)) 1fr;
+
+            row-gap: 20px;
+            padding: 30px 0;
+        }
+
+        .wrap > * {
+            grid-column: 2;
+        }
+
+        .wrap .full {
+            grid-column: 1 / -1;
+            background: #2563eb;
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+        }
+
+        .wrap p {
+            padding: 10px;
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- 1. RESPONSIVE GALLERY -->
+
+    <section class="gallery-section">
+
+        <h1>1. Responsive Gallery</h1>
+
+        <div class="gallery">
+
+            <div class="gallery-item">Gallery 1</div>
+            <div class="gallery-item">Gallery 2</div>
+            <div class="gallery-item">Gallery 3</div>
+            <div class="gallery-item">Gallery 4</div>
+            <div class="gallery-item">Gallery 5</div>
+            <div class="gallery-item">Gallery 6</div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 2. CLASSIC PAGE LAYOUT -->
+
+    <section class="page-section">
+
+        <h1>2. Classic Page Layout</h1>
+
+        <div class="page">
+
+            <header>
+                <h2>Website Header</h2>
+            </header>
+
+            <aside>
+                <h3>Sidebar</h3>
+                <p>Dashboard</p>
+                <p>Services</p>
+                <p>About Us</p>
+                <p>Contact</p>
+            </aside>
+
+            <main>
+                <h2>Main Content</h2>
+                <p>
+                    This is the main content area of the website.
+                    CSS Grid named areas organize the layout.
+                </p>
+            </main>
+
+            <footer>
+                Website Footer
+            </footer>
+
+        </div>
+
+    </section>
+
+
+    <!-- 3. SUBGRID -->
+
+    <section class="subgrid-section">
+
+        <h1>3. CSS Subgrid</h1>
+
+        <div class="card-container">
+
+            <div class="card">
+                <h3>Web Development</h3>
+                <p>
+                    Build responsive websites using HTML,
+                    CSS, JavaScript and React.
+                </p>
+                <button>Learn More</button>
+            </div>
+
+            <div class="card">
+                <h3>Digital Marketing</h3>
+                <p>
+                    Improve online visibility through SEO,
+                    social media and advertising.
+                </p>
+                <button>Learn More</button>
+            </div>
+
+            <div class="card">
+                <h3>Graphic Design</h3>
+                <p>
+                    Create professional designs,
+                    branding and user interfaces.
+                </p>
+                <button>Learn More</button>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- 4. FULL-BLEED LAYOUT -->
+
+    <section class="full-bleed-section">
+
+        <h1>4. Full-Bleed Layout</h1>
+
+        <div class="wrap">
+
+            <h2>Normal Content</h2>
+
+            <p>
+                This paragraph stays inside the centered
+                content column. Its maximum width is 65ch.
+            </p>
+
+            <div class="full">
+                <h2>Full Width Content</h2>
+                <p>
+                    This section breaks out of the centered
+                    content column and occupies the full width.
+                </p>
+            </div>
+
+            <p>
+                This paragraph returns to the normal
+                centered content width.
+            </p>
+
+        </div>
+
+    </section>
+
+</body>
+</html>

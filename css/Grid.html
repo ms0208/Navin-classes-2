@@ -5,27 +5,24 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CSS Grid Concepts</title>
-
     <style>
         /* Grid Container */
         .grid-container {
             display: grid;
+            grid-column: 1 / 2 ;
             grid-template-columns:repeat(2 , 400px);
             gap: 10px;
             justify-content: space-between;
         }
-
         /* Common Box Styling */
         .box {
             width: 400px;
             height: 400px;
             box-sizing: border-box;
         }
-
         .box-1 {
             border: 10px solid black;
         }
-
         .box-2 {
             border: 10px solid green;
         }
