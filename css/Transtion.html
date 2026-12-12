@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transtion</title>
+    <style>
+        .box {
+            width: 200px;
+            height: 200px;
+            box-sizing: border-box;
+            border: 5px solid green;
+            background-color: red;
+            transition: background-color 20s ease;
+            transition: border 20s ease;
+            /* Slowed slightly to make it easier to see */
+        }
+        /* Add this trigger state */
+        .box:hover {
+            background-color: yellow;
+            cursor: pointer;
+            border:15px solid black;
+        }
+        #box2{
+            width: 200px;
+            height: 200px;
+            border: 5px solid gold;
+            transition: border 2s ease;
+        }
+        #box2:hover{
+            border:10px solid green
+        }
+    </style>
+</head>
+
+<body>
+    <h1>Transition effect</h1>
+    <div class="box">
+        <h1>Naveen the Great</h1>
+    </div>
+    <br/>
+    <br/>
+    <div id="box2">
+    </div>
+</body>
+
+</html>
